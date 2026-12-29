@@ -37,6 +37,8 @@ namespace {
     std::atomic<bool> held = false;
     std::atomic<float> target_gain = 0.0f;
 
+    constexpr float recording_level = 0.708f; // -3 dB
+
     // audio thread only
     double position = 0.0;
     float gain = 0.0f;
@@ -168,6 +170,6 @@ extern "C" void recomp_get_title_music(uint8_t* rdram, recomp_context* ctx) {
 // holds it
 extern "C" void recomp_set_title_music(uint8_t* rdram, recomp_context* ctx) {
     playing.store(_arg<0, uint32_t>(rdram, ctx) != 0);
-    target_gain.store(_arg_float_a1(rdram, ctx));
+    target_gain.store(_arg_float_a1(rdram, ctx) * recording_level);
     held.store(_arg<2, uint32_t>(rdram, ctx) != 0);
 }

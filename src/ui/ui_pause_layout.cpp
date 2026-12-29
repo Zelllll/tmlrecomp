@@ -28,16 +28,12 @@ namespace pause_view {
                        0.0f, 1.0f);
         float rest = 1.0f - ui.open_value;
         ui.fade_value = 1.0f - rest * rest * rest;
-        std::string opacity = std::to_string(ui.fade_value);
-        set_property(ui.menu, "opacity", ui.opacity_value, opacity);
-        ui.prompts->SetProperty("opacity", opacity);
+        set_property(ui.menu, "opacity", ui.opacity_value, std::to_string(ui.fade_value));
 
         // laid out for 16:10 and wider, narrower windows scale it down to fit
         Rml::Vector2i screen = ui.window->GetContext()->GetDimensions();
         float fit = std::clamp(screen.x / dp / (menu_width_dp + 48.0f), 0.4f, 1.0f);
         set_property(ui.menu, "transform", ui.transform_value, "scale(" + std::to_string(fit) + ")");
-        set_property(ui.prompts, "transform", ui.prompts_transform_value,
-                     fit < 1.0f ? "scale(" + std::to_string(fit) + ")" : "none");
         return fit;
     }
 
@@ -126,6 +122,7 @@ namespace pause_view {
         } else if (map) {
             name = s.dungeon_map ? dungeon_name(s) : world_map_point_name(s.screen_cursor);
             target = dungeon_map_target(s);
+            settled = settled && ui.dungeon_value > 0.0f;
             update_map(s, delta);
         }
 
@@ -139,17 +136,16 @@ namespace pause_view {
         update_flyer(s, screen != pause::ScreenInventory, fit);
 
         // the old name fades out before the new one is set, so both are never visible
-        std::string escaped = rml_escape(name);
-        if (escaped != ui.name_rml) {
+        std::string plate = plate_text(s, screen, name, delta);
+        if (plate != ui.name_rml) {
             ui.name_alpha = std::max(0.0f, ui.name_alpha - delta / 0.06f);
             if (ui.name_alpha <= 0.0f) {
-                set_text(ui.name, ui.name_rml, escaped);
+                set_text(ui.name, ui.name_rml, plate);
             }
         } else {
             ui.name_alpha = std::min(1.0f, ui.name_alpha + delta / 0.1f);
         }
         set_property(ui.name, "opacity", ui.name_opacity_value,
                      std::to_string(easing::smoothstep(ui.name_alpha) * ui.plate_alpha));
-        set_text(ui.prompts, ui.prompts_rml, build_prompts(s, screen, saving));
     }
 } // namespace pause_view

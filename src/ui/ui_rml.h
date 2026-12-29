@@ -28,12 +28,7 @@ namespace recompui {
         return buf;
     }
 
-    // Footer prompt: the control glyph and what it does. Every screen styles .prompt and .prompt-glyph the same way,
-    // extra classes and attributes are for clickable prompts.
-    inline std::string prompt_rml(const std::string& glyph, const std::string& label, const std::string& classes = "",
-                                  const std::string& attributes = "") {
-        std::string tag = "<span class=\"prompt" + (classes.empty() ? "" : " " + classes) + "\"" +
-                          (attributes.empty() ? "" : " " + attributes) + ">";
-        return tag + "<span class=\"prompt-glyph\">" + rml_escape(glyph) + "</span> " + label + "</span>";
+    inline std::string prompt_rml(const std::string& glyph, const std::string& label) {
+        return "<span class=\"prompt-glyph\">" + rml_escape(glyph) + "</span> " + label;
     }
 } // namespace recompui

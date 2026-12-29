@@ -134,10 +134,8 @@ namespace settings_view {
         add_control_rows(view.cats.emplace_back());
         add_sound_rows(view.cats.emplace_back());
 
-        make(doc, view.root, "sv-panel", abs_style(0, 0, width - 6.0f, height - 6.0f));
-
         // category names, one button each
-        float tabs_left = (width - 6.0f - static_cast<float>(view.cats.size()) * tab_w_dp) * 0.5f;
+        float tabs_left = (width - static_cast<float>(view.cats.size()) * tab_w_dp) * 0.5f;
         view.tabs_left = tabs_left;
         for (size_t i = 0; i < view.cats.size(); i++) {
             Rml::Element* tab =
@@ -147,12 +145,11 @@ namespace settings_view {
             tab->AddEventListener("click", &listener);
             view.cats[i].tab = tab;
         }
-        make(doc, view.root, "sv-rule", abs_style(side_dp, tabs_dp - 1.0f, width - 2.0f * side_dp - 6.0f, 0));
+        make(doc, view.root, "sv-rule", abs_style(side_dp, tabs_dp - 1.0f, width - 2.0f * side_dp, 0));
         view.underline = make(doc, view.root, "sv-underline", abs_style(0, tabs_dp - 4.0f, 120.0f, 0));
 
-        Rml::Element* viewport =
-            make(doc, view.root, "",
-                 abs_style(0, rows_top_dp, width - 6.0f, rows_dp) + " overflow: hidden; pointer-events: none;");
+        Rml::Element* viewport = make(
+            doc, view.root, "", abs_style(0, rows_top_dp, width, rows_dp) + " overflow: hidden; pointer-events: none;");
         viewport->AddEventListener("mousescroll", &listener);
         tag(viewport, view, "viewport");
         for (size_t c = 0; c < view.cats.size(); c++) {
@@ -167,7 +164,7 @@ namespace settings_view {
 
         // the highlight is a child of the rows so it scrolls with them
         view.cursor = make(doc, view.cats[0].content, "", abs_style(0, 0, width, row_dp) + " opacity: 0;");
-        make(doc, view.cursor, "sv-cursor-box", abs_style(10.0f, 2.0f, width - 6.0f - 20.0f - 4.0f, row_dp - 8.0f));
+        make(doc, view.cursor, "sv-cursor-box", abs_style(14.0f, 2.0f, width - 28.0f - 4.0f, row_dp - 8.0f));
         view.slot_cursor = make(doc, view.cursor, "sv-slot-cursor", "");
 
         // behind the row text
@@ -176,7 +173,7 @@ namespace settings_view {
 
         view.scroll_bar =
             make(doc, view.root, "sv-scroll",
-                 "position: absolute; left: " + to_dp(width - 14.0f) + "; top: " + to_dp(rows_top_dp + 6.0f) + ";");
+                 "position: absolute; left: " + to_dp(width - 11.0f) + "; top: " + to_dp(rows_top_dp + 6.0f) + ";");
 
         view.info = make(
             doc, view.root, "sv-text sv-info",

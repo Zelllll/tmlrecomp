@@ -28,6 +28,8 @@ namespace recompui {
     // floor map: the rooms it has art for by color (assets/pause/floors), their chests and the boss
     struct FloorMap {
         uint16_t rooms = 0;
+        float center_x = map_width / 2.0f;
+        float center_y = map_height / 2.0f;
         std::vector<MapMark> marks;
     };
 

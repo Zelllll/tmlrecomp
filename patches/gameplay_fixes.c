@@ -627,6 +627,13 @@ void Tml_GroundDekuGroveTrees(PlayState* play) {
     }
 }
 
+// floating tree by the cow
+void Tml_GroundKasutoTree(Actor* tree, PlayState* play) {
+    if (play->sceneId == SCENE_MONKTOWN_VALLEY && tree->home.pos.x == -1624.0f && tree->home.pos.z == 3260.0f) {
+        tree->shape.yOffset = -5.0f;
+    }
+}
+
 // The spin from turning the stick around has no sword sound. The game plays it from the spin attack effect, which
 // TML replaced with its own that only makes a sound for the charged spin's blade beam. These are the sounds the game
 // plays for a quick spin. Called at the start of func_80837530, which a quick spin enters with PLAYER_STATE2_17 set.

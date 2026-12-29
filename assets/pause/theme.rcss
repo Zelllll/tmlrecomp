@@ -35,7 +35,6 @@
 .sv-tab:hover, .sv-tab.active { color: #ffffff; }
 .sv-pill, .sv-chip, .sv-bar, .sv-foot-pill { border-color: #786f51; }
 .sv-chip, .sv-bar, .sv-foot-pill { background-color: #10100d; }
-.sv-panel { background-color: #191a16; border-color: #0c0c0a; }
 .sv-rule { border-top-color: #675f43; }
 .sv-cursor-box { background-color: #373327; border-color: #ffe45b; }
 .sv-slot-cursor { border-color: #ffe45b; }

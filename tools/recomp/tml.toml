@@ -137,7 +137,7 @@ text = "    { int tml_title_card(uint8_t* rdram, uint32_t play, uint32_t title_c
 [[patches.hook]]
 func = "Camera_Demo1"
 before_vram = 0x80054604
-text = "    void tml_cs_spline_start(uint8_t* rdram, uint32_t camera); tml_cs_spline_start(rdram, (uint32_t)ctx->r16);"
+text = "    { void tml_cs_spline_start(uint8_t* rdram, uint32_t camera); tml_cs_spline_start(rdram, (uint32_t)ctx->r16); }"
 
 # Camera interpolation hints for RT64 and the narrowed Deku Grove credits shot, see src/game/camera.cpp
 [[patches.hook]]
@@ -147,7 +147,7 @@ text = "    void tml_view_apply_begin(uint8_t* rdram, uint32_t view); tml_view_a
 [[patches.hook]]
 func = "View_Apply"
 before_vram = 0x800AAA8C
-text = "    void tml_view_applied(uint8_t* rdram); tml_view_applied(rdram);"
+text = "    { void tml_view_applied(uint8_t* rdram); tml_view_applied(rdram); }"
 
 # Plain C-Up look-around updates before drawing instead of using the late item-aim camera update.
 [[patches.hook]]
@@ -719,6 +719,23 @@ text = "    { void Tml_MoveBladeBeamVertically(uint8_t* rdram, recomp_context* c
 func = "ovl_actor_00E_80800008"
 before_vram = 0x808000C0 # after Collider_SetJntSph
 text = "    MEM_B(0x1A8, ctx->r16) = (MEM_B(0x1A8, ctx->r16) & ~0x38) | 0x08;"
+
+# noclip button combo
+[[patches.instruction]]
+func = "Player_UpdateNoclip"
+vram = 0x8084FD2C
+value = 0x10000008 # beq $t5, $zero, 0x8084FD50 -> b 0x8084FD50
+
+# Kasuto Canyon tree
+[[patches.hook]]
+func = "EnWood02_Init"
+before_vram = 0x80B3B6C8
+text = "    { void Tml_GroundKasutoTree(uint8_t* rdram, recomp_context* ctx); recomp_context c = *ctx; c.r4 = ctx->r16; c.r5 = MEM_W(0X54, ctx->r29); Tml_GroundKasutoTree(rdram, &c); }"
+
+# spin attack charge sound
+[[patches.hook]]
+func = "EffDust_UpdateFunc_8099DFC0"
+text = "    { void Tml_SpinChargeSound(uint8_t* rdram, recomp_context* ctx); recomp_context c = *ctx; Tml_SpinChargeSound(rdram, &c); }"
 
 # Code1 spawns Saria through En_M_Thunder. Animate that variant's mesh during its original draw.
 [[patches.hook]]

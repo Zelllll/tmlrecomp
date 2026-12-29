@@ -8,6 +8,7 @@ namespace pause_view {
         easing::approach(ui.cursor_alpha, (want ? 1.0f : 0.0f), 0.04f, delta);
         if (!want && ui.cursor_alpha < 0.01f) {
             ui.cursor_alpha = 0.0f;
+            ui.cursor_placed = false;
         }
         if (ui.cursor_alpha <= 0.0f || (target == nullptr && !ui.cursor_placed)) {
             ui.cursor->SetProperty("visibility", "hidden");

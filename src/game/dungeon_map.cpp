@@ -83,20 +83,21 @@ std::shared_ptr<const std::vector<recompui::MapMark>> tml::minimap_marks(uint8_t
 }
 
 namespace {
-    // Hollow Root Keep's floor maps (assets/pause/floors): the room colors with art, and the compass marks, which sit on
-    // the chests themselves
+    // Hollow Root Keep
     struct FloorMarks {
         int floor;
         uint16_t rooms;
+        float center_x;
+        float center_y;
         recompui::MapMark marks[5];
     };
 
     // clang-format off
     const FloorMarks floors[] = {
-        { 5, 0x3FFE, { { false, 13, 66.9f, 29.3f }, { false, 7, 57.8f, 13.0f }, { false, 8, 82.3f, 49.5f },
+        { 5, 0x3FFE, 57.7f, 40.8f, { { false, 13, 66.9f, 29.3f }, { false, 7, 57.8f, 13.0f }, { false, 8, 82.3f, 49.5f },
                        { false, 9, 68.0f, 64.3f }, { false, 12, 37.2f, 53.5f } } },
-        { 6, 0x20FC, { { false, 3, 57.8f, 7.9f }, { false, 4, 55.4f, 5.9f }, { false, 1, 40.4f, 75.8f } } },
-        { 7, 0x007E, { { false, 10, 33.9f, 43.8f }, { false, 11, 19.2f, 39.0f }, { false, 14, 33.9f, 15.9f },
+        { 6, 0x20FC, 33.2f, 42.5f, { { false, 3, 57.8f, 7.9f }, { false, 4, 55.4f, 5.9f }, { false, 1, 40.4f, 75.8f } } },
+        { 7, 0x007E, 21.9f, 35.9f, { { false, 10, 33.9f, 43.8f }, { false, 11, 19.2f, 39.0f }, { false, 14, 33.9f, 15.9f },
                        { true, -1, 19.3f, 52.9f } } },
     };
     // clang-format on
@@ -114,6 +115,8 @@ std::shared_ptr<const recompui::FloorMap> tml::floor_map(int floor) {
         }
         map = std::make_shared<recompui::FloorMap>();
         map->rooms = entry.rooms;
+        map->center_x = entry.center_x;
+        map->center_y = entry.center_y;
         for (const recompui::MapMark& mark : entry.marks) {
             if (mark.boss || mark.chest_flag >= 0) {
                 map->marks.push_back(mark);

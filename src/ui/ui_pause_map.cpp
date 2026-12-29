@@ -60,6 +60,19 @@ namespace pause_view {
             return out;
         }
 
+        float floor_left(const recompui::FloorMap& map) {
+            return floor_map_left_dp + (recompui::map_width * 0.5f - map.center_x) * floor_map_scale;
+        }
+
+        float floor_top(const recompui::FloorMap& map) {
+            return floor_map_top_dp + (recompui::map_height * 0.5f - map.center_y) * floor_map_scale;
+        }
+
+        void place_floor(Rml::Element* img, const recompui::FloorMap& map) {
+            img->SetProperty("left", std::to_string(floor_left(map)) + "dp");
+            img->SetProperty("top", std::to_string(floor_top(map)) + "dp");
+        }
+
         // dungeon items in gItemIcons order, top to bottom like the game's page
         constexpr int dungeon_item_icons[3] = { 0x74, 0x75, 0x76 };
 
@@ -285,6 +298,7 @@ namespace pause_view {
                 FloorDrawn want{ map.get(), floor.rooms_visited, d.map };
                 if (map != nullptr && want != ui.floor_drawn[f] && !picture.job.valid()) {
                     ui.floor_drawn[f] = want;
+                    place_floor(picture.img, *map);
                     picture.job = std::async(std::launch::async, stack_floor, f, map->rooms, want.visited, want.known);
                 }
                 float shown = settle(ui.floor_alpha[f], f == picked && map != nullptr ? 1.0f : 0.0f, delta) * alpha;
@@ -301,6 +315,7 @@ namespace pause_view {
                 if (src != ui.here_src) {
                     ui.here_src = src;
                     ui.floor_here->SetAttribute("src", src);
+                    place_floor(ui.floor_here, *here->map);
                     ui.floor_here->SetProperty("visibility", "visible");
                 }
             }
@@ -332,7 +347,8 @@ namespace pause_view {
                     snprintf(tag, sizeof(tag),
                              "<img class=\"map-mark\" src=\"%s\" style=\"left: %.1fdp; top: %.1fdp;\"/>",
                              (mark.boss ? ui.skull_src : ui.chest_src).c_str(),
-                             floor_map_left_dp + mark.x * floor_map_scale, floor_map_top_dp + mark.y * floor_map_scale);
+                             floor_left(*floor->map) + mark.x * floor_map_scale,
+                             floor_top(*floor->map) + mark.y * floor_map_scale);
                     rml += tag;
                 }
             }

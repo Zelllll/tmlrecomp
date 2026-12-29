@@ -1,7 +1,5 @@
 #include "ui_pause_view.h"
 
-// Pause menu picker, save prompt, footer and the equip flight.
-
 namespace pause_view {
     // The equipped icon lifts out of its slot and flies to the C button on the HUD. The menu holds the item back until
     // it lands, then asks the game to equip it.
@@ -150,47 +148,24 @@ namespace pause_view {
                      std::to_string(ui.picker_alpha * ui.page_alpha[pause::ScreenInventory]));
     }
 
-    std::string build_prompts(const PauseState& s, int screen, bool saving) {
-        std::string prompts;
-        bool map = screen == pause::ScreenMap;
-        if (screen == pause::ScreenSettings) {
-            if (recompui::settings_recording_input()) {
-                return prompt_rml("", "Press the button to bind");
-            }
-            using recompui::SettingsAction;
-            prompts += prompt_rml(recompui::settings_glyph(SettingsAction::Accept, true), "Select");
-            prompts += prompt_rml(recompui::category_glyphs(true), "Category");
-            prompts += prompt_rml(recompui::settings_glyph(SettingsAction::Reset, true), "Reset");
-            if (std::string page = recompui::settings_page_glyph(); !page.empty()) {
-                prompts += prompt_rml(page, "Page", "click", "pfoot=\"page\"");
-            }
-            prompts += prompt_rml(recompui::bound_glyph(recomp::GameInput::START, "Start"), "Close", "click",
-                                  "pfoot=\"close\"");
-            return prompts;
+    std::string plate_text(const PauseState& s, int screen, const std::string& name, float delta) {
+        // same timing as OoT
+        constexpr float name_time = 40.0f / 20.0f;
+        constexpr float use_time = 30.0f / 20.0f;
+        ui.plate_time = name == ui.plate_name ? std::fmod(ui.plate_time + delta, name_time + use_time) : 0.0f;
+        ui.plate_name = name;
+
+        std::string use;
+        if (screen == pause::ScreenInventory && s.screen_cursor % pause::cols < 4) {
+            use = prompt_rml(recompui::bound_glyph(recomp::GameInput::C_LEFT, "C") +
+                                 recompui::bound_glyph(recomp::GameInput::C_DOWN, "C") +
+                                 recompui::bound_glyph(recomp::GameInput::C_RIGHT, "C"),
+                             "to Equip");
+        } else if (screen == pause::ScreenMap && s.dungeon.scene >= 0) {
+            use = prompt_rml(recompui::bound_glyph(recomp::GameInput::A, "A"),
+                             s.dungeon_map ? "to World Map" : "to Dungeon Map");
         }
-        if (saving) {
-            prompts = prompt_rml(recompui::bound_glyph(recomp::GameInput::A, "A"), "Decide");
-            if (s.quit_state == pause::QuitAsking) {
-                prompts += prompt_rml(recompui::bound_glyph(recomp::GameInput::B, "B"), "Back");
-            }
-            return prompts;
-        }
-        if (!map && s.screen_cursor % pause::cols < 4) {
-            prompts += prompt_rml(recompui::bound_glyph(recomp::GameInput::C_LEFT, "C") +
-                                      recompui::bound_glyph(recomp::GameInput::C_DOWN, "C") +
-                                      recompui::bound_glyph(recomp::GameInput::C_RIGHT, "C"),
-                                  "Equip");
-        }
-        if (map && s.dungeon.scene >= 0) {
-            prompts += prompt_rml(recompui::bound_glyph(recomp::GameInput::A, "A"),
-                                  s.dungeon_map ? "World Map" : "Dungeon Map", "click", "pfoot=\"map\"");
-        }
-        prompts += prompt_rml(recompui::bound_glyph(recomp::GameInput::B, "B"), "Save", "click", "pfoot=\"save\"");
-        prompts += prompt_rml(recompui::bound_glyph(recomp::GameInput::L, "L") +
-                                  recompui::bound_glyph(recomp::GameInput::R, "R"),
-                              "Page", "click", "pfoot=\"page\"");
-        prompts +=
-            prompt_rml(recompui::bound_glyph(recomp::GameInput::START, "Start"), "Close", "click", "pfoot=\"close\"");
-        return prompts;
+        bool busy = s.picker || s.equipping || s.quit_state != pause::QuitNone;
+        return !use.empty() && !busy && !name.empty() && ui.plate_time >= name_time ? use : rml_escape(name);
     }
 } // namespace pause_view

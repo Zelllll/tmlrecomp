@@ -184,13 +184,4 @@ namespace launcher_view {
             fit_corners(fe.cursor_rect[2], fe.cursor_rect[3]);
         }
     }
-
-    // context is open. Glyphs follow the last used device
-    void update_hints() {
-        std::string markup = hints_rml();
-        if (markup != fe.hints_markup) {
-            fe.hints_markup = markup;
-            fe.hints->SetInnerRML(markup);
-        }
-    }
 } // namespace launcher_view

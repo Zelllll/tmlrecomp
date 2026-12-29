@@ -38,7 +38,6 @@ extern std::vector<recomp::GameEntry> supported_games;
 
 namespace launcher_view {
     using recompui::to_dp;
-    using recompui::prompt_rml;
     using recompui::rml_escape;
     using recompui::rml_text;
 
@@ -98,10 +97,8 @@ namespace launcher_view {
         Rml::Element* cursor = nullptr;
         // its corners: top left, top right, bottom left, bottom right
         Rml::Element* corners[4] = {};
-        Rml::Element* hints = nullptr;
         Rml::ElementDocument* doc = nullptr;
         Rml::Element* body = nullptr;
-        std::string hints_markup;
         // single selection owned here instead of by the focus chain, so the pointer and buttons move the same thing
         int sel = 0;
         std::vector<Selectable> sels;
@@ -203,8 +200,6 @@ namespace launcher_view {
     std::string sel_open(const char* cls, const std::string& action, bool enabled = true);
     void set_screen(Screen screen, int sel = 0);
     std::string name_rml();
-    std::string back_glyph();
-    std::string hints_rml();
     std::string screen_rml();
     void start_name_entry(int file);
     void send_new_file();
@@ -221,5 +216,4 @@ namespace launcher_view {
     int neighbor(Move move);
     void fix_selection();
     void update_selection(float dt);
-    void update_hints();
 } // namespace launcher_view

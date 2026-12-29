@@ -110,14 +110,6 @@
 	background-color: #f0c45e;
 }
 
-/* dark inset so light text reads on it */
-.sv-panel
-{
-	background-color: #2a1e0e;
-	border: 3dp #14100a;
-	border-radius: 6dp;
-}
-
 .sv-tab
 {
 	font-size: 30dp;
@@ -197,15 +189,6 @@
 .sv-foot-pill:hover
 {
 	border-color: #f0c45e;
-}
-
-/* footer prompt, sized to sit in the middle of the pill */
-.sv-foot-pill .prompt
-{
-	margin-left: 0dp;
-	font-size: 22dp;
-	line-height: 30dp;
-	font-effect: none;
 }
 
 .sv-foot-pill .prompt-glyph

@@ -22,7 +22,6 @@ namespace settings_view {
     void update_text(View& view) {
         Category& cat = cur(view);
 
-        // the footer is just the actions, except the question once Reset is asked and the reason a control wasn't bound
         std::string info;
         std::optional<recompui::config::BindingRefusal> refused = recompui::config::binding_refusal();
         if (view.confirming_reset) {

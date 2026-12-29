@@ -34,7 +34,6 @@ constexpr auto rr_default = ultramodern::renderer::RefreshRate::Display;
 constexpr auto hpfb_default = ultramodern::renderer::HighPrecisionFramebuffer::Auto;
 constexpr int ds_default = 1;
 constexpr int rr_manual_default = 60;
-constexpr bool developer_mode_default = false;
 
 static bool is_steam_deck = false;
 
@@ -101,7 +100,6 @@ namespace ultramodern {
             { "rr_option", config.rr_option },
             { "hpfb_option", config.hpfb_option },
             { "rr_manual_value", config.rr_manual_value },
-            { "developer_mode", config.developer_mode },
         };
     }
 
@@ -118,7 +116,7 @@ namespace ultramodern {
         config.rr_option = rr_default;
         config.hpfb_option = from_or_default(j, "hpfb_option", hpfb_default);
         config.rr_manual_value = rr_manual_default;
-        config.developer_mode = from_or_default(j, "developer_mode", developer_mode_default);
+        config.developer_mode = false;
     }
 } // namespace ultramodern
 
@@ -346,7 +344,7 @@ ultramodern::renderer::GraphicsConfig tml::default_graphics_config() {
     config.rr_option = rr_default;
     config.hpfb_option = hpfb_default;
     config.rr_manual_value = rr_manual_default;
-    config.developer_mode = developer_mode_default;
+    config.developer_mode = false;
     return config;
 }
 

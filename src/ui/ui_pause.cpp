@@ -161,24 +161,9 @@ namespace {
                 if (click) {
                     model.equip_from_picker(arg);
                 }
-            } else if (act == "prompts") {
-                if (!click) {
-                    return;
-                }
-                // the footer is rebuilt as text, so find the click from its position
-                for (Rml::Element* e = event.GetTargetElement(); e != nullptr && e != element; e = e->GetParentNode()) {
-                    Rml::String foot = e->GetAttribute<Rml::String>("pfoot", "");
-                    if (foot == "save") {
-                        model.open_quit();
-                    } else if (foot == "page") {
-                        model.go_to_screen((model.screen + 1) % pause::ScreenCount);
-                    } else if (foot == "map") {
-                        model.switch_map(snapshot);
-                    } else if (foot == "close") {
-                    } else {
-                        continue;
-                    }
-                    break;
+            } else if (act == "plate") {
+                if (click) {
+                    model.switch_map(snapshot);
                 }
             }
         }
@@ -210,7 +195,6 @@ void recompui::init_pause() {
     layer = load_layer(tml::get_asset_path("pause.rml"), false, true);
     Rml::ElementDocument* doc = layer->document;
     ui.menu = doc->GetElementById("menu");
-    ui.prompts = doc->GetElementById("prompts");
     ui.tab_inventory = doc->GetElementById("tab-inventory");
     ui.tab_map = doc->GetElementById("tab-map");
     ui.tab_settings = doc->GetElementById("tab-settings");
@@ -235,7 +219,7 @@ void recompui::init_pause() {
     doc->GetElementById("board-bg")->SetAttribute("src", image_src("pause/slab.png"));
     doc->GetElementById("plate-bg")->SetAttribute("src", image_src("pause/plate.png"));
     doc->GetElementById("save-bg")->SetAttribute("src", image_src("pause/prompt.png"));
-    doc->GetElementById("map-frame")->SetAttribute("src", image_src("pause/map_frame.png"));
+    doc->GetElementById("map-paper")->SetAttribute("src", image_src("pause/map_paper.png"));
     recompui::settings_build(ui.settings, 1000.0f, 420.0f);
     ui.world_shown.img = doc->GetElementById("map-image");
     ui.world_next.img = doc->GetElementById("map-image-next");
@@ -308,7 +292,7 @@ void recompui::init_pause() {
     for (int i = 0; i < 3; i++) {
         listen(ui.choices[i], "choice", i, true);
     }
-    listen(ui.prompts, "prompts", 0, false);
+    listen(ui.plate, "plate", 0, false);
     // a click nothing else handled
     doc->AddEventListener("click", &pause_listener);
     ui.flyer = doc->GetElementById("flyer");

@@ -56,10 +56,6 @@ namespace {
         return { static_cast<uint32_t>(MenuBindingType::ControllerDigital), button };
     }
 
-    InputField pad_trigger(int32_t axis) {
-        return { static_cast<uint32_t>(MenuBindingType::ControllerAnalog), axis + 1 };
-    }
-
     InputField keyboard_key(int32_t scancode) {
         return { static_cast<uint32_t>(MenuBindingType::Keyboard), scancode };
     }
@@ -115,36 +111,6 @@ std::string recompui::settings_glyph(SettingsAction action, bool pause_menu) {
     return glyph.empty() ? fields.back().to_string() : glyph;
 }
 
-std::string recompui::category_glyphs(bool pause_menu) {
-    std::vector<InputField> prev;
-    std::vector<InputField> next;
-    if (on_pad()) {
-        // these stay put whatever L, R and Z are on
-        InputField bumper = pad_button(SDL_CONTROLLER_BUTTON_LEFTSHOULDER);
-        InputField trigger = pad_trigger(SDL_CONTROLLER_AXIS_TRIGGERLEFT);
-        prev = pause_menu ? std::vector{ bumper, trigger } : std::vector{ trigger, bumper };
-        next = { pad_trigger(SDL_CONTROLLER_AXIS_TRIGGERRIGHT), pad_button(SDL_CONTROLLER_BUTTON_RIGHTSHOULDER) };
-    } else {
-        for (size_t i = 0; i < recomp::bindings_per_input; i++) {
-            prev.push_back(
-                recomp::get_input_binding(pause_menu ? GameInput::L : GameInput::Z, i, recomp::InputDevice::Keyboard));
-            next.push_back(recomp::get_input_binding(GameInput::R, i, recomp::InputDevice::Keyboard));
-        }
-    }
-    std::string left = first_glyph(prev, MenuKey::PrevTab, pause_menu);
-    std::string right = first_glyph(next, MenuKey::NextTab, pause_menu);
-    // Tab goes through all of them
-    return left.empty() || right.empty() ? keyboard_key(SDL_SCANCODE_TAB).to_string() : left + right;
-}
-
-std::string recompui::settings_page_glyph() {
-    std::vector<InputField> fields;
-    for (size_t i = 0; i < recomp::bindings_per_input; i++) {
-        fields.push_back(recomp::get_input_binding(GameInput::Z, i, recomp::get_last_input_device()));
-    }
-    return first_glyph(fields, MenuKey::Page, true);
-}
-
 namespace {
     constexpr float menu_w_dp = 1180.0f;
     constexpr float window_w_dp = 1000.0f;
@@ -158,8 +124,6 @@ namespace {
         Rml::Element* dim = nullptr;
         Rml::Element* window = nullptr;
         Rml::Element* close = nullptr;
-        Rml::Element* hints = nullptr;
-        std::string hints_shown;
         // open while wanted, fades out before the layer hides
         bool wanted = false;
         float open = 0.0f;
@@ -212,7 +176,6 @@ void recompui::init_settings() {
     building_overlay = false;
     // mouse exits: the corner button, or a click on the dimmed scene outside the slab
     ov.close = ov.doc->GetElementById("close");
-    ov.hints = ov.doc->GetElementById("hints");
     tag(ov.close, *overlay_view, "close");
     ov.close->AddEventListener("click", &listener);
     tag(ov.dim, *overlay_view, "dim");
@@ -295,15 +258,6 @@ void recompui::update_settings_overlay() {
 
     // drawn while closing too, so the rows fade out with the menu
     update_view(*overlay_view, dt, eased);
-
-    // key and button hints, in the stone under the window
-    std::string hints = prompt_rml(settings_glyph(SettingsAction::Accept, false), "Select") +
-                        prompt_rml(settings_glyph(SettingsAction::Back, false), "Back") +
-                        prompt_rml(category_glyphs(false), "Category");
-    if (hints != ov.hints_shown) {
-        ov.hints_shown = hints;
-        ov.hints->SetInnerRML(hints);
-    }
 }
 
 std::optional<recompui::SettingsAction> recompui::settings_action(MenuKey key) {

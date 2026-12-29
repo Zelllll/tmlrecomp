@@ -32,8 +32,6 @@
 // Pause menu view, shared by the files that draw it. ui_pause.cpp handles opening, closing and data, the others
 // each draw a part: items and collection, map, cursor, prompts and the layout.
 
-namespace pause = recompui::pause;
-
 namespace pause_view {
     using recompui::to_dp;
     using recompui::prompt_rml;
@@ -105,7 +103,6 @@ namespace pause_view {
     constexpr float map_top_dp = 3.0f;
     constexpr float map_width_dp = 994.0f;
     constexpr float map_height_dp = 414.0f;
-    // dungeon floor maps in the frame, the game's 96x85 scaled up, see pause.rml
     constexpr float floor_map_left_dp = 308.0f;
     constexpr float floor_map_top_dp = 40.0f;
     constexpr float floor_map_scale = 4.0f;
@@ -174,7 +171,6 @@ namespace pause_view {
         Rml::Element* flyer = nullptr;
         Rml::Element* menu = nullptr;
         Rml::Element* close = nullptr;
-        Rml::Element* prompts = nullptr;
         Rml::Element* tab_inventory = nullptr;
         Rml::Element* tab_map = nullptr;
         Rml::Element* tab_settings = nullptr;
@@ -230,7 +226,8 @@ namespace pause_view {
         std::string skull_src;
         std::string marker_src[12];
         std::string name_rml;
-        std::string prompts_rml;
+        std::string plate_name;
+        float plate_time = 0.0f;
         std::string save_title_value;
         std::string save_text_value;
         float cursor_x = 0.0f;
@@ -252,7 +249,6 @@ namespace pause_view {
         std::string save_transform_value;
         std::string ring_transform_value;
         std::string ring_opacity_value;
-        std::string prompts_transform_value;
         std::string fade_overlay_value;
         float cursor_width = 0.0f;
         float cursor_height = 0.0f;
@@ -347,11 +343,11 @@ namespace pause_view {
     void update_cursor(Rml::Element* target, bool visible, bool settled, float dp, float delta,
                        std::chrono::steady_clock::time_point now);
 
-    // ui_pause_prompts.cpp: picker, save prompt, footer and the equip flight
+    // ui_pause_prompts.cpp
     void update_flyer(const PauseState& s, bool map, float fit);
     bool update_save_prompt(const PauseState& s, float delta);
     void update_picker(const PauseState& s, int screen, bool saving, float delta);
-    std::string build_prompts(const PauseState& s, int screen, bool saving);
+    std::string plate_text(const PauseState& s, int screen, const std::string& name, float delta);
 
     // ui_pause_layout.cpp: opening, pages and the update loop
     void refresh_images();

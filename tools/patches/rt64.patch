@@ -125,6 +125,68 @@ index b5f04de..1c3d00b 100644
              // Determine if the device supports sample locations.
              bool samplePositionsOption = false;
              D3D12_FEATURE_DATA_D3D12_OPTIONS2 d3d12Options2 = {};
+diff --git a/src/hle/rt64_application.cpp b/src/hle/rt64_application.cpp
+index 4e83f71..ede4185 100644
+--- a/src/hle/rt64_application.cpp
++++ b/src/hle/rt64_application.cpp
+@@ -154,13 +154,26 @@ namespace RT64 {
+             return SetupResult::InvalidGraphicsAPI;
+         }
+ 
++        // Create the render device
++        if (renderInterface != nullptr) {
++            device = renderInterface->createDevice();
++        }
++
++        const bool triedD3D12 = (chosenGraphicsAPI == UserConfiguration::GraphicsAPI::D3D12);
++        if ((device == nullptr) && triedD3D12 && (userConfig.graphicsAPI == UserConfiguration::GraphicsAPI::Automatic)) {
++            fprintf(stderr, "Unable to use D3D12, trying Vulkan.\n");
++            renderInterface = CreateVulkanInterfaceWrapper(appWindow->windowHandle);
++            chosenGraphicsAPI = UserConfiguration::GraphicsAPI::Vulkan;
++            if (renderInterface != nullptr) {
++                device = renderInterface->createDevice();
++            }
++        }
++
+         if (renderInterface == nullptr) {
+             fprintf(stderr, "Unable to initialize graphics API.\n");
+             return SetupResult::GraphicsAPINotFound;
+         }
+ 
+-        // Create the render device
+-        device = renderInterface->createDevice();
+         if (device == nullptr) {
+             fprintf(stderr, "Unable to find compatible graphics device.\n");
+             return SetupResult::GraphicsDeviceNotFound;
+@@ -208,20 +221,16 @@ namespace RT64 {
+         }
+ 
+         if (forceVulkanForCompatibility) {
+-            device.reset();
+-            renderInterface.reset();
+-            renderInterface = CreateVulkanInterfaceWrapper(appWindow->windowHandle);
+-            if (renderInterface == nullptr) {
+-                fprintf(stderr, "Unable to initialize graphics API.\n");
+-                return SetupResult::GraphicsAPINotFound;
++            std::unique_ptr<RenderInterface> vulkanInterface = CreateVulkanInterfaceWrapper(appWindow->windowHandle);
++            std::unique_ptr<RenderDevice> vulkanDevice;
++            if (vulkanInterface != nullptr) {
++                vulkanDevice = vulkanInterface->createDevice();
+             }
+ 
+-            chosenGraphicsAPI = UserConfiguration::GraphicsAPI::Vulkan;
+-
+-            device = renderInterface->createDevice();
+-            if (device == nullptr) {
+-                fprintf(stderr, "Unable to find compatible graphics device.\n");
+-                return SetupResult::GraphicsDeviceNotFound;
++            if (vulkanDevice != nullptr) {
++                device = std::move(vulkanDevice);
++                renderInterface = std::move(vulkanInterface);
++                chosenGraphicsAPI = UserConfiguration::GraphicsAPI::Vulkan;
+             }
+         }
+ 
 diff --git a/src/hle/rt64_application_window.cpp b/src/hle/rt64_application_window.cpp
 index 07ef521..f9aa793 100755
 --- a/src/hle/rt64_application_window.cpp

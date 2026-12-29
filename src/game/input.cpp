@@ -186,10 +186,6 @@ bool sdl_event_filter(void* userdata, SDL_Event* event) {
                 keyevent->keysym.scancode == SDL_Scancode::SDL_SCANCODE_F11) {
                 recompui::toggle_fullscreen();
             }
-            // hold tab to fast forward
-            if (keyevent->keysym.scancode == SDL_Scancode::SDL_SCANCODE_TAB && !recompui::is_capturing_input()) {
-                ultramodern::set_vi_speed(4);
-            }
             if (scanning_device != recomp::InputDevice::COUNT) {
                 if (keyevent->keysym.scancode == SDL_Scancode::SDL_SCANCODE_ESCAPE) {
                     recomp::cancel_scanning_input();
@@ -207,11 +203,6 @@ bool sdl_event_filter(void* userdata, SDL_Event* event) {
                 }
             }
         } break;
-        case SDL_EventType::SDL_KEYUP:
-            if (event->key.keysym.scancode == SDL_Scancode::SDL_SCANCODE_TAB) {
-                ultramodern::set_vi_speed(1);
-            }
-            break;
         case SDL_EventType::SDL_CONTROLLERDEVICEADDED: {
             SDL_ControllerDeviceEvent* controller_event = &event->cdevice;
             SDL_GameController* controller = SDL_GameControllerOpen(controller_event->which);

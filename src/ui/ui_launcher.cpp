@@ -198,7 +198,6 @@ void recompui::update_frontend() {
         shown = true;
         // comes back where it was left, selection included
         fe.cursor_snap = true;
-        fe.hints_markup.clear();
         // back after a game
         if (game_started && fe.screen == Screen::Title) {
             fe.dirty = true;
@@ -302,7 +301,6 @@ void recompui::update_frontend() {
         fe.body->SetClass("behind", config_open);
         if (!config_open) {
             update_selection(dt);
-            update_hints();
         }
     } else {
         fe.cursor_time = {};
@@ -487,7 +485,6 @@ void recompui::init_frontend() {
     for (Rml::Element*& corner : fe.corners) {
         corner = add_image(fe.cursor, image_src(std::string(game::file_art) + "focus.png"), nullptr);
     }
-    fe.hints = doc->GetElementById("hints");
     fe.doc = doc;
     fe.body = doc;
     for (const char* type : { "click", "mousemove", "mousescroll", "mousedown" }) {

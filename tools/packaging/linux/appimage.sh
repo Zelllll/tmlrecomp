@@ -38,7 +38,6 @@ echo '    ./TMLRecompiled' >> AppDir/AppRun
 echo 'fi' >> AppDir/AppRun
 
 # Remove conflicting libraries
-rm -rf AppDir/usr/lib/libgmodule*
 rm -rf AppDir/usr/lib/gio/modules/*.so
 rm -rf AppDir/usr/lib/libwayland*
 

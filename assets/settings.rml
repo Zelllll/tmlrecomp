@@ -127,7 +127,6 @@
 				transform: rotate(-45deg);
 			}
 
-			/* in the screen corner, like the pause menu's */
 			/* the band inside the runes, see pause_art::rune_band_x and rune_band_y */
 			#window
 			{
@@ -150,6 +149,5 @@
 			<div id="window"></div>
 			<div id="close"><div class="bar a"></div><div class="bar b"></div></div>
 		</div>
-		<div id="hints" class="footer"></div>
 	</body>
 </rml>

@@ -12,38 +12,7 @@ p
 	display: block;
 }
 
-/*
-* Shared styles for the menu footer prompts built by prompt_rml in src/ui/ui_rml.h.
-*/
-
-.footer
-{
-	position: absolute;
-	right: 40dp;
-	bottom: 34dp;
-	white-space: nowrap;
-	font-family: Rounded;
-	font-weight: bold;
-	color: #ffffff;
-}
-
-.prompt
-{
-	display: inline-block;
-	margin-left: 28dp;
-	font-size: 26dp;
-	line-height: 38dp;
-	font-effect: shadow(0dp 2dp #000000aa);
-}
-
-.prompt.click:hover
-{
-	color: #ffe58a;
-}
-
 .prompt-glyph
 {
 	font-family: promptfont;
-	font-size: 32dp;
-	color: #ffffff;
 }

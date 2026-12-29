@@ -125,27 +125,6 @@ namespace launcher_view {
         return out + "</div>";
     }
 
-    // controller B, which is back on the front end (src/ui/ui_state.cpp)
-    std::string back_glyph() {
-        if (recomp::get_last_input_device() == recomp::InputDevice::Controller) {
-            constexpr uint32_t controller_digital = 3;
-            constexpr int32_t controller_b = 1;
-            return recomp::InputField{ controller_digital, controller_b }.to_string();
-        }
-        return recompui::bound_glyph(recomp::GameInput::TOGGLE_MENU, "Esc");
-    }
-
-    std::string hints_rml() {
-        if (fe.shown.loading || (fe.screen == Screen::Title && rom_valid)) {
-            return "";
-        }
-        std::string out = prompt_rml(recompui::bound_glyph(recomp::GameInput::ACCEPT_MENU, "Enter"), "Select");
-        if (fe.screen != Screen::Title) {
-            out += prompt_rml(back_glyph(), "Back", "click", "fe-click=\"escape\"");
-        }
-        return out;
-    }
-
     std::string screen_rml() {
         const recompui::FrontendState& state = fe.shown;
         std::string out;

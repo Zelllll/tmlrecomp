@@ -59,10 +59,6 @@ namespace recompui {
     // Prompts for a settings page, in the pause menu or the overlay. Bindings can put something else ahead of an action
     // on its usual button, so these are the ones that really do it.
     std::string settings_glyph(SettingsAction action, bool pause_menu);
-    // previous and next category
-    std::string category_glyphs(bool pause_menu);
-    // turns the pause menu's page from there, empty when nothing does
-    std::string settings_page_glyph();
 
     // overlay over the title screen and the game
     void open_settings();

@@ -196,8 +196,10 @@ s32 Tml_DrawScrubNut(Actor* actor, PlayState* play) {
 
     OPEN_DISPS(play->state.gfxCtx, "", 0);
     Matrix_Push();
+    Matrix_Mult(&play->billboardMtxF, MTXMODE_APPLY);
     Matrix_Scale(NUT_PROJECTILE_SCALE, NUT_PROJECTILE_SCALE, NUT_PROJECTILE_SCALE, MTXMODE_APPLY);
     Matrix_RotateZ(BINANG_TO_RAD(actor->home.rot.z), MTXMODE_APPLY);
+    Matrix_RotateY(-M_PI / 2, MTXMODE_APPLY);
     gSPSegment(POLY_OPA_DISP++, 0x06, segment);
     Gfx_DrawDListOpa(play, nutBodyDL);
     gSPSegment(POLY_OPA_DISP++, 0x06, play->objectCtx.slots[actor->objectSlot].segment);

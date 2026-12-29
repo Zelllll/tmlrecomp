@@ -425,6 +425,8 @@
 				font-effect: outline(3dp #191811), shadow(0dp 4dp #080804ba);
 			}
 
+			#name .prompt-glyph { font-size: 38dp; letter-spacing: 7dp; }
+
 			#cursor
 			{
 				pointer-events: none;
@@ -435,29 +437,18 @@
 				height: 124dp;
 			}
 
-			#prompts
-			{
-				transform-origin: right bottom;
-			}
-
-			/* the dungeon map's, the world map fills the whole window */
-			#map-frame
-			{
-				position: absolute;
-				left: 152dp;
-				top: 0dp;
-				width: 696dp;
-				height: 420dp;
-			}
-
 			/* the floor of the window, inside its carved lip */
-			#map-image, #map-image-next
+			#map-image, #map-image-next, #map-paper
 			{
 				position: absolute;
 				left: 3dp;
 				top: 3dp;
 				width: 994dp;
 				height: 414dp;
+			}
+
+			#map-image, #map-image-next
+			{
 				visibility: hidden;
 			}
 
@@ -505,7 +496,6 @@
 				height: 100%;
 			}
 
-			/* floor map in the middle of the frame */
 			.floor-map, #floor-here
 			{
 				pointer-events: none;
@@ -515,6 +505,17 @@
 				width: 384dp;
 				height: 340dp;
 				visibility: hidden;
+			}
+
+			#floor-marks
+			{
+				pointer-events: none;
+				position: absolute;
+				left: 0dp;
+				top: 0dp;
+				width: 100%;
+				height: 100%;
+				z-index: 0;
 			}
 
 			.map-mark
@@ -527,11 +528,10 @@
 				margin-top: -12dp;
 			}
 
-			/* floors down the left, carved like the page names */
 			.floor
 			{
 				position: absolute;
-				left: 198dp;
+				left: 112dp;
 				width: 76dp;
 				height: 52dp;
 				text-align: center;
@@ -592,7 +592,7 @@
 			#dungeon-items
 			{
 				position: absolute;
-				left: 733dp;
+				left: 818dp;
 				top: 0dp;
 				width: 64dp;
 				height: 420dp;
@@ -651,7 +651,7 @@
 						<img id="map-link"/>
 					</div>
 					<div class="map-view" id="dungeon-map">
-						<img id="map-frame"/>
+						<img id="map-paper"/>
 						<div id="floor-maps"></div>
 						<img id="floor-here"/>
 						<div id="floor-marks"></div>
@@ -673,7 +673,6 @@
 				<div id="name"></div>
 			</div>
 		</div>
-		<div id="prompts" class="footer"></div>
 		<img id="flyer"/>
 		<div id="fade"></div>
 	</body>
